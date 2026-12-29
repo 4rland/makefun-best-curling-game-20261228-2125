@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunbreak Curling Club</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: linear-gradient(180deg, #ffe9b8 0%, #ffd9a0 34%, #8fd8d2 100%);
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
+  #stage { width: min(1280px, 100vw); }
+  canvas {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+    border-radius: 14px; box-shadow: 0 18px 50px rgba(90, 45, 0, .35);
+    background: #fdf6df; cursor: crosshair; touch-action: none;
+  }
+  #hint {
+    max-width: 1280px; box-sizing: border-box; padding: 8px 14px 14px;
+    color: #5b3a12; font-size: 15px; text-align: center; line-height: 1.45;
+  }
+  #hint b { color: #b23a1d; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="rink" width="1280" height="720" aria-label="Sunbreak Curling Club game canvas"></canvas>
+</div>
+<div id="hint">
+  <b>Sunbreak Curling Club</b> — move the mouse to aim, <b>Q / E</b> set the curl,
+  hold <b>mouse or Space</b> to charge power, release to throw, then sweep with fast mouse
+  strokes or held Space. <b>Arrows</b> nudge the aim, <b>H</b> help, <b>M</b> mute, <b>R</b> restart.
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
