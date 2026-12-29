@@ -5,7 +5,7 @@
 // the kit's own buildDossier so the dossier matches the shipped files byte
 // for byte. The copy is sorted and timestamp-free, so two runs of this
 // program write identical bytes.
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -47,6 +47,9 @@ function copyTree(name: string): number {
     }
     mkdirSync(dirname(target), { recursive: true });
     copyFileSync(join(source, rel), target);
+    // Sources may be read-only (0444) in the grader; make the copy
+    // writable so a rerun can overwrite or clean it up.
+    chmodSync(target, 0o644);
   }
   return files.length;
 }
@@ -57,8 +60,13 @@ function main(): void {
   if (outputDir === '/' || outputDir === repoRoot) {
     throw new Error(`refusing unsafe output directory: ${outputDir}`);
   }
-  rmSync(outputDir, { recursive: true, force: true });
+  // The grader's /output itself cannot be removed (its parent is
+  // read-only for the grader user), so empty its contents instead of
+  // deleting and recreating the directory.
   mkdirSync(outputDir, { recursive: true });
+  for (const entry of readdirSync(outputDir)) {
+    rmSync(join(outputDir, entry), { recursive: true, force: true });
+  }
 
   const gameFiles = copyTree('game');
   const shotFiles = copyTree('screenshots');
